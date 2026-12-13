@@ -61,6 +61,16 @@
 .rc-urgent-strip{margin:18px 0 20px;border:1px solid #e7dfce;background:#fcfbf5;border-radius:16px;padding:18px 20px;display:flex;justify-content:space-between;gap:18px;align-items:center}.rc-urgent-strip strong{color:#725a35;font-size:14px}.rc-urgent-strip p{color:#8a7d6a;font-size:11px;line-height:1.6;margin:5px 0 0}.rc-urgent-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:end}.rc-urgent-actions a{font-size:11px;font-weight:700;text-decoration:none;color:#775e38;border:1px solid #d8c8aa;border-radius:8px;background:white;padding:9px 11px;white-space:nowrap}.rc-urgent-actions span{font-size:10px;color:#856e4e}.rc-resource-search{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:20px 0 18px}.rc-resource-search .rc-field{max-width:520px;flex:1}.rc-favorite-toggle{font-size:11px;color:#59758b;white-space:nowrap;display:flex;align-items:center;gap:7px;padding-bottom:13px}.rc-favorite-toggle input{accent-color:#356c9e}.rc-results-head{align-items:center;margin:15px 1px 12px;font-size:11px;color:#788da2}.rc-results-head span:first-child{font-weight:700;color:#42627b}.rc-resource-grid{gap:13px}.rc-resource-card{display:flex;flex-direction:column;min-width:0}.rc-resource-card p{flex:none}.rc-resource-card .rc-agency{font-size:11px;color:#6485a1!important;margin:6px 0 6px!important;font-weight:700}.rc-star{background:none;border:0;font-size:20px;line-height:1;color:#b0bdc8;padding:3px;cursor:pointer;margin-left:auto}.rc-star.selected{color:#d2a14e}.rc-resource-actions{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:15px;justify-content:space-between;border-top:1px solid #eaf0f4}.rc-resource-actions button{background:none;border:0;font-size:11px;color:#3074a9;font-weight:700;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px}.rc-resource-actions button svg{width:13px;height:13px}.rc-resource-actions a{font-size:11px;text-decoration:none;color:#647c91;white-space:nowrap}.rc-empty-resource{padding:35px 20px;text-align:center;border:1px dashed #dce7ef;border-radius:16px;color:#8395a5;font-size:12px;grid-column:1/-1}.rc-dialog-agency{font-size:11px;color:#718ba0}.rc-dialog-warning{background:#f5f8fc;border-radius:10px;font-size:12px;color:#6d8499;line-height:1.8;padding:13px 15px;margin:15px 0}.rc-dialog-link-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.rc-dialog-link-row>a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.rc-dialog-actions{justify-content:start;flex-wrap:wrap}.rc-dialog-actions .button{font-size:11px}.resource-card .resource-top{align-items:center}
 @media(max-width:1180px){.rc-job-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-primary-link{grid-column:1/-1;justify-self:start}.rc-job-portals{grid-template-columns:1fr}.rc-portal{padding:10px 14px}.rc-urgent-strip{flex-direction:column;align-items:stretch}.rc-urgent-actions{justify-content:start}}
 @media(max-width:720px){.rc-hero-panel{padding:18px}.rc-section-top{align-items:start;flex-direction:column}.rc-section-top h2{font-size:19px}.rc-job-controls{grid-template-columns:1fr}.rc-primary-link{grid-column:auto;width:100%}.rc-job-grid,.rc-bottom-pair,.rc-resource-footer{grid-template-columns:1fr}.rc-career-actions{flex-wrap:wrap}.rc-resource-search{align-items:stretch;flex-direction:column;gap:10px}.rc-favorite-toggle{padding-bottom:0}.rc-results-head span:last-child{display:none}.rc-urgent-strip{padding:16px}.rc-urgent-actions{justify-content:start}.rc-portal strong{white-space:normal}.rc-help-inline{align-items:start;flex-direction:column}.rc-resource-card{min-width:0}}
+/* v4.1 — desktop & mobile collapsible sidebar */
+.app-shell{--sidebar-w:252px;overflow-x:clip}
+.menu-toggle,.mobile-close{display:grid!important;width:34px;height:34px;border-radius:9px;transition:background .18s,color .18s}
+.menu-toggle:hover,.mobile-close:hover{background:#eef4fa;color:var(--blue)}
+.mobile-close{margin-left:auto}
+@media(max-width:1330px){.app-shell{--sidebar-w:222px}.brand-block{padding-left:6px;padding-right:6px}}
+@media(min-width:861px){
+  .sidebar{width:var(--sidebar-w);flex:0 0 var(--sidebar-w);transition:margin-left .22s ease,opacity .18s ease}
+  .app-shell.sidebar-collapsed .sidebar{margin-left:calc(var(--sidebar-w) * -1);opacity:0;pointer-events:none;border-right-color:transparent}
+}
 </style>
 </head>
 <body>
@@ -94,7 +104,7 @@
       <div class="brand-block">
         <div class="brand-mark"><span>R</span><span class="brand-dot"></span></div>
         <div><div class="brand-word">RE:START<span class="brand-period">.</span></div><div class="brand-sub">更生社會復歸平台</div></div>
-        <button type="button" class="mobile-close icon-only" id="closeMenu" aria-label="關閉選單"><svg><use href="#i-close"/></svg></button>
+        <button type="button" class="mobile-close icon-only" id="closeMenu" aria-label="收合左側選單" title="收合左側選單"><svg><use href="#i-close"/></svg></button>
       </div>
       <div class="sidebar-section-label">探索平台</div>
       <nav class="main-nav" id="mainNav">
@@ -114,7 +124,7 @@
 
     <main class="main-content" id="mainContent">
       <header class="topbar">
-        <div class="topbar-left"><button type="button" id="menuToggle" class="menu-toggle icon-only" aria-label="開啟選單"><svg><use href="#i-menu"/></svg></button><span class="breadcrumb">RE:START <span>/</span> <strong id="breadcrumbCurrent">我的首頁</strong></span></div>
+        <div class="topbar-left"><button type="button" id="menuToggle" class="menu-toggle icon-only" aria-controls="sidebar" aria-expanded="true" aria-label="收合左側選單" title="收合左側選單"><svg><use href="#i-menu"/></svg></button><span class="breadcrumb">RE:START <span>/</span> <strong id="breadcrumbCurrent">我的首頁</strong></span></div>
         <div class="topbar-right"><span class="top-date" id="todayLabel"></span><div class="avatar" title="示範帳號">試</div></div>
       </header>
       <div class="pages">
@@ -647,13 +657,42 @@
   function saveTasks(){try{localStorage.setItem(storageKey,JSON.stringify(tasks));}catch(e){} }
   function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),2400);}
   function go(page){if(!pageNames[page])return;$$('.page').forEach(el=>el.classList.toggle('is-active',el.id===`page-${page}`));$$('.nav-link').forEach(el=>{let a=el.dataset.page===page;el.classList.toggle('active',a);if(a)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});$('#breadcrumbCurrent').textContent=pageNames[page];window.scrollTo({top:0,behavior:'smooth'});closeMobileMenu();if(page==='assistant')setTimeout(()=>$('#chatInput').focus({preventScroll:true}),100);}
-  function openMobileMenu(){$('#sidebar').classList.add('open');$('#mobileShade').classList.add('open');}
-  function closeMobileMenu(){$('#sidebar').classList.remove('open');$('#mobileShade').classList.remove('open');}
+  const appShell=$('.app-shell'), sidebar=$('#sidebar'), mobileShade=$('#mobileShade'), menuToggle=$('#menuToggle');
+  const sidebarKey='restart_sidebar_collapsed_v1';
+  const mobileMq=window.matchMedia('(max-width: 860px)');
+  let sidebarCollapsed=false;
+  try{sidebarCollapsed=localStorage.getItem(sidebarKey)==='1';}catch(e){}
+  function syncSidebarUI(){
+    const isMobile=mobileMq.matches;
+    const isOpen=isMobile?sidebar.classList.contains('open'):!sidebarCollapsed;
+    appShell.classList.toggle('sidebar-collapsed',!isMobile&&sidebarCollapsed);
+    sidebar.inert=!isOpen;
+    menuToggle.setAttribute('aria-expanded',String(isOpen));
+    const label=isOpen?'收合左側選單':'展開左側選單';
+    menuToggle.setAttribute('aria-label',label);
+    menuToggle.setAttribute('title',label);
+  }
+  function openMobileMenu(){sidebar.classList.add('open');mobileShade.classList.add('open');syncSidebarUI();}
+  function closeMobileMenu(){sidebar.classList.remove('open');mobileShade.classList.remove('open');syncSidebarUI();}
+  function setDesktopSidebarCollapsed(collapsed){
+    sidebarCollapsed=Boolean(collapsed);
+    try{localStorage.setItem(sidebarKey,sidebarCollapsed?'1':'0');}catch(e){}
+    syncSidebarUI();
+  }
+  function toggleSidebar(){
+    if(mobileMq.matches){
+      if(sidebar.classList.contains('open'))closeMobileMenu();else openMobileMenu();
+    }else{
+      setDesktopSidebarCollapsed(!sidebarCollapsed);
+    }
+  }
   document.addEventListener('click',e=>{const nav=e.target.closest('[data-goto], [data-page]');if(nav){const page=nav.dataset.goto||nav.dataset.page;if(page)go(page);}});
-  $('#menuToggle').addEventListener('click',openMobileMenu);
-  $('#closeMenu').addEventListener('click',closeMobileMenu);
-  $('#mobileShade').addEventListener('click',closeMobileMenu);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu();});
+  menuToggle.addEventListener('click',toggleSidebar);
+  $('#closeMenu').addEventListener('click',()=>{if(mobileMq.matches)closeMobileMenu();else setDesktopSidebarCollapsed(true);});
+  mobileShade.addEventListener('click',closeMobileMenu);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMq.matches)closeMobileMenu();});
+  if(mobileMq.addEventListener)mobileMq.addEventListener('change',()=>{if(!mobileMq.matches){sidebar.classList.remove('open');mobileShade.classList.remove('open');}syncSidebarUI();});
+  syncSidebarUI();
   const today=new Intl.DateTimeFormat('zh-TW',{month:'long',day:'numeric',weekday:'long'}).format(new Date());
   $('#todayLabel').textContent=today;
 
