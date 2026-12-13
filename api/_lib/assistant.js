@@ -1,4 +1,5 @@
 export const DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen';
+export const FALLBACK_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 const MAX_BODY_BYTES = 16384;
 const MAX_MESSAGE_LENGTH = 550;
@@ -7,6 +8,9 @@ const MAX_HISTORY_CONTENT_LENGTH = 1400;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 12;
 const GEMINI_TIMEOUT_MS = 25_000;
+const PRIMARY_WITH_FALLBACK_TIMEOUT_MS = 15_000;
+const FALLBACK_TIMEOUT_MS = 12_000;
+const FALLBACK_ELIGIBLE_STATUSES = new Set([404, 408, 429, 500, 502, 503, 504]);
 
 const CRISIS_TERMS = [
   '想死',
@@ -49,7 +53,15 @@ const rateLimitBuckets = new Map();
 export function getGeminiConfig() {
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   const model = (process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL).trim() || DEFAULT_GEMINI_MODEL;
-  return { apiKey, model };
+  const rawFallback =
+    process.env.GEMINI_FALLBACK_MODEL === undefined
+      ? FALLBACK_GEMINI_MODEL
+      : process.env.GEMINI_FALLBACK_MODEL.trim();
+  const fallbackModel =
+    !rawFallback || rawFallback.toLowerCase() === 'none' || rawFallback === model
+      ? ''
+      : rawFallback;
+  return { apiKey, model, fallbackModel };
 }
 
 export function detectCrisis(text) {
@@ -160,7 +172,7 @@ export function buildGeminiContents(message, history) {
   return merged;
 }
 
-export async function callGemini({ apiKey, model, message, history }) {
+async function requestGeminiModel({ apiKey, model, contents, timeoutMs }) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const generationConfig = {
     maxOutputTokens: 4096,
@@ -179,14 +191,14 @@ export async function callGemini({ apiKey, model, message, history }) {
       systemInstruction: {
         parts: [{ text: SYSTEM_PROMPT }],
       },
-      contents: buildGeminiContents(message, history),
+      contents,
       generationConfig,
     }),
-    signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
   });
 
   if (!response.ok) {
-    const err = new Error(`Gemini API returned ${response.status}`);
+    const err = new Error(`Gemini API (${model}) returned ${response.status}`);
     err.upstreamStatus = response.status;
     throw err;
   }
@@ -202,10 +214,46 @@ export async function callGemini({ apiKey, model, message, history }) {
     : '';
 
   if (!answer) {
-    const err = new Error('Gemini returned empty response');
+    const err = new Error(`Gemini (${model}) returned empty response`);
     err.upstreamStatus = 502;
     throw err;
   }
 
   return answer;
+}
+
+function shouldFallback(err) {
+  if (!err?.upstreamStatus) return true;
+  return FALLBACK_ELIGIBLE_STATUSES.has(err.upstreamStatus);
+}
+
+export async function callGemini({ apiKey, model, fallbackModel = '', message, history }) {
+  const contents = buildGeminiContents(message, history);
+  const canFallback = Boolean(fallbackModel && fallbackModel !== model);
+
+  try {
+    const answer = await requestGeminiModel({
+      apiKey,
+      model,
+      contents,
+      timeoutMs: canFallback ? PRIMARY_WITH_FALLBACK_TIMEOUT_MS : GEMINI_TIMEOUT_MS,
+    });
+    return { answer, modelUsed: model, fallback: false };
+  } catch (primaryErr) {
+    if (!canFallback || !shouldFallback(primaryErr)) {
+      throw primaryErr;
+    }
+
+    console.warn(
+      `[api/chat] Primary model ${model} failed (${primaryErr?.message || primaryErr}), falling back to ${fallbackModel}`
+    );
+
+    const answer = await requestGeminiModel({
+      apiKey,
+      model: fallbackModel,
+      contents,
+      timeoutMs: FALLBACK_TIMEOUT_MS,
+    });
+    return { answer, modelUsed: fallbackModel, fallback: true };
+  }
 }

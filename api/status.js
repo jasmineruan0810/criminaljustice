@@ -8,10 +8,11 @@ export default function handler(req, res) {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
-  const { apiKey, model } = getGeminiConfig();
+  const { apiKey, model, fallbackModel } = getGeminiConfig();
   return res.status(200).json({
     ai: Boolean(apiKey),
     provider: 'gemini',
     model,
+    fallbackModel: fallbackModel || null,
   });
 }

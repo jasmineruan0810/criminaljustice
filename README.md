@@ -19,6 +19,7 @@
 4. 在 Vercel 專案的 **Settings → Environment Variables** 新增：
    - `GEMINI_API_KEY`：填入你的 Google AI Studio API Key（必填）
    - `GEMINI_MODEL`：選填，預設為 `gemini-4-hydrogen`
+   - `GEMINI_FALLBACK_MODEL`：選填，主模型遇到 503／429／5xx 或逾時自動備援切換，預設為 `gemini-3.5-flash-lite`（設為 `none` 可關閉）
 5. 按下 **Deploy** 即可上線。打開部署網址後，前往「智慧問答小助理」確認右上角狀態顯示為 **AI 已連線**。
 
 ## 隱私與安全說明

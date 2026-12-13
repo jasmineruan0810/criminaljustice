@@ -30,7 +30,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ answer: CRISIS_RESPONSE, mode: 'safety' });
   }
 
-  const { apiKey, model } = getGeminiConfig();
+  const { apiKey, model, fallbackModel } = getGeminiConfig();
   if (!apiKey) {
     return res.status(503).json({ error: '尚未設定 AI 服務金鑰，已切換為實用導引。' });
   }
@@ -42,13 +42,14 @@ export default async function handler(req, res) {
   }
 
   try {
-    const answer = await callGemini({
+    const { answer, modelUsed, fallback } = await callGemini({
       apiKey,
       model,
+      fallbackModel,
       message: parsed.message,
       history: parsed.history,
     });
-    return res.status(200).json({ answer });
+    return res.status(200).json({ answer, model: modelUsed, fallback });
   } catch (err) {
     console.error('[api/chat] Gemini call failed:', err?.message || err);
     if (err?.upstreamStatus === 429) {
