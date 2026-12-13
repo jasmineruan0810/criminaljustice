@@ -27,6 +27,7 @@ All persistence uses browser `localStorage` wrapped in `try/catch` blocks so the
 | `localStorage` Key | Owner Module | Cross-View Effects |
 |---|---|---|
 | `restart_demo_tasks_v1` | `plan` (`tasks`) | Synced to `#page-home` progress/preview; appended from `jobs`, `resources`, and `assistant` |
+| `restart_my_resume_v1` | `jobs` (`resumeData`) | Local-only resume builder inside `#page-jobs` (`我的履歷` tab); never sent to backend |
 | `restart_resource_star_v3` | `resources` (`resourceStars`) | Filters `#page-resources` when `#onlyFavoriteResources` is checked |
 | `restart_demo_finance_v2` | `finance` (`finance`) | Updates `#homeFinanceBalance` on `#page-home` |
 
@@ -39,7 +40,7 @@ All persistence uses browser `localStorage` wrapped in `try/catch` blocks so the
 - `api/_lib/assistant.js`: shared config (`DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen'`, `FALLBACK_GEMINI_MODEL = 'gemini-3.5-flash-lite'`), `SYSTEM_PROMPT`, crisis keywords/response, history normalization (`assistant` -> `model`, merging consecutive roles), reminder generator, and Gemini REST client with automatic fallback to `fallbackModel` on transient upstream errors (`404`/`408`/`429`/`5xx`, empty response, or timeout). Files under `api/_lib/` are not exposed as Vercel routes.
 - `vercel.json`: sets `api/chat.js` `maxDuration: 30`, `api/reminder.js` `maxDuration: 20`, and applies `X-Robots-Tag: noindex, nofollow` alongside basic security headers.
 
-**Privacy invariant**: Only the user's chat text and recent `chatHistory` (up to 6 entries) may be sent to `/api/chat`. Never send `tasks`, `resourceStars`, or `finance` records to the backend.
+**Privacy invariant**: Only the user's chat text and recent `chatHistory` (up to 6 entries) may be sent to `/api/chat`. Never send `tasks`, `resumeData`, `resourceStars`, or `finance` records to the backend.
 
 ## Key Conventions
 

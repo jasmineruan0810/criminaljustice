@@ -78,6 +78,141 @@
 .tip-refresh svg{width:13px;height:13px}
 .tip-refresh:hover:not(:disabled){background:#fff;border-color:#b7d3eb;color:var(--blue-dark)}
 .tip-refresh:disabled{opacity:.55;cursor:wait}
+/* v4.3 — My Resume builder inside Jobs */
+.jobs-subtabs{display:inline-flex;gap:6px;background:#eef3f8;border:1px solid #e1e9f1;border-radius:13px;padding:5px;margin-bottom:20px;flex-wrap:wrap}
+.jobs-subtab{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:#62798f;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;transition:background .18s,color .18s,box-shadow .18s}
+.jobs-subtab svg{width:15px;height:15px}
+.jobs-subtab:hover{color:var(--navy)}
+.jobs-subtab.is-active{background:#fff;color:var(--navy);box-shadow:0 3px 12px rgba(25,50,75,.08)}
+.jobs-subtab-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:#e8f2fc;color:var(--blue)}
+.jobs-subpanel{display:none}
+.jobs-subpanel.is-active{display:block}
+.resume-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;border:1px solid #e2ebf3;border-radius:15px;background:#f8fbfe}
+.resume-toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.resume-toolbar-left strong{font-size:14px;color:var(--navy)}
+.resume-save-status{font-size:11px;color:#5a7e9c;background:#e8f2fc;padding:3px 9px;border-radius:999px;font-weight:600}
+.resume-toolbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.resume-subtle-btn{border:1px solid #d7e3ee;background:#fff;color:#47657d;border-radius:9px;padding:7px 12px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:background .15s,border-color .15s}
+.resume-subtle-btn svg{width:13px;height:13px}
+.resume-subtle-btn:hover{background:#f0f6fc;border-color:#b8cfe3;color:var(--navy)}
+.resume-subtle-btn.danger:hover{background:#fdf2f0;border-color:#e8c1b8;color:#9d4a3a}
+.resume-workspace{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:20px;align-items:start}
+.resume-editor{display:flex;flex-direction:column;gap:15px;min-width:0}
+.resume-card{background:#fff;border:1px solid #e4ebf1;border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.resume-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.resume-card-head h3{font-size:15px;color:var(--navy);margin:0}
+.resume-card-head small{font-size:11px;color:#8295a7}
+.resume-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:14px}
+.resume-tpl-btn{border:1.5px solid #dce6f0;background:#fbfdff;border-radius:12px;padding:10px 9px;text-align:left;transition:border-color .16s,background .16s,box-shadow .16s;display:flex;flex-direction:column;gap:4px}
+.resume-tpl-btn strong{font-size:12px;color:var(--navy)}
+.resume-tpl-btn span{font-size:10px;color:#7a8fa3;line-height:1.45}
+.resume-tpl-btn:hover{border-color:#9fc0de}
+.resume-tpl-btn.is-active{border-color:var(--blue);background:#f0f7fe;box-shadow:0 0 0 3px rgba(51,111,169,.1)}
+.resume-color-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.resume-color-label{font-size:12px;font-weight:700;color:#4a6378}
+.resume-color-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #dce6f0;background:#fff;border-radius:999px;padding:5px 11px 5px 7px;font-size:11px;font-weight:600;color:#41596e;transition:border-color .15s,box-shadow .15s}
+.resume-color-dot{width:14px;height:14px;border-radius:50%;flex:none}
+.resume-color-btn.is-active{border-color:var(--navy);box-shadow:0 0 0 2px rgba(25,50,75,.12);color:var(--navy)}
+.resume-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.resume-field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#435c72;min-width:0}
+.resume-field.full{grid-column:1/-1}
+.resume-field input,.resume-field select,.resume-field textarea{border:1px solid #dbe4ec;border-radius:10px;background:#fff;color:#243c52;padding:9px 12px;outline:none;font:inherit;font-size:13px;font-weight:500;width:100%;box-sizing:border-box;min-width:0}
+.resume-field textarea{min-height:88px;resize:vertical;line-height:1.65}
+.resume-field input:focus,.resume-field select:focus,.resume-field textarea:focus{border-color:#6094c2;box-shadow:0 0 0 3px rgba(67,132,199,.09)}
+.resume-inline-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.resume-chip-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:11px}
+.resume-skill-chip{border:1px solid #d8e4ef;background:#f7fafd;color:#48657e;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:600;transition:all .15s}
+.resume-skill-chip:hover{border-color:#9dc0df;color:var(--navy)}
+.resume-skill-chip.is-selected{background:var(--blue);border-color:var(--blue);color:#fff}
+.resume-custom-skill{display:flex;gap:8px;align-items:center}
+.resume-custom-skill input{flex:1;min-width:0;border:1px solid #dbe4ec;border-radius:10px;padding:8px 11px;font:inherit;font-size:12px;color:#243c52}
+.resume-custom-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.resume-custom-tag{display:inline-flex;align-items:center;gap:5px;background:#e8f2fc;color:#295c8a;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700}
+.resume-custom-tag button{border:0;background:none;color:inherit;font-size:13px;line-height:1;padding:0 2px}
+.resume-exp-list{display:flex;flex-direction:column;gap:12px}
+.resume-exp-item{border:1px solid #e3ebf3;background:#fbfdff;border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:9px}
+.resume-exp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.resume-exp-top span{font-size:11px;font-weight:800;color:#5a7791}
+.resume-exp-remove{border:0;background:none;color:#9b5b4f;font-size:11px;font-weight:700;padding:3px 6px;border-radius:6px}
+.resume-exp-remove:hover{background:#fceee9}
+.resume-exp-hint{font-size:11px;color:#7e91a3;line-height:1.65;margin:0 0 11px}
+.resume-add-exp{margin-top:11px;width:100%;justify-content:center}
+.resume-preview-col{position:sticky;top:82px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.resume-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #e4ebf1;border-radius:14px;padding:11px 14px;box-shadow:var(--shadow)}
+.resume-preview-bar span{font-size:12px;font-weight:700;color:var(--navy)}
+.resume-preview-btns{display:flex;gap:8px;flex-wrap:wrap}
+.resume-preview-btns .button{padding:8px 13px;font-size:12px;min-height:36px}
+.resume-preview-btns svg{width:14px;height:14px}
+.resume-sheet{--r-accent:#255b8f;--r-tint:#edf4fb;background:#fff;border:1px solid #dce5ee;border-radius:14px;box-shadow:0 14px 36px rgba(25,50,75,.09);overflow:hidden;color:#223446;min-height:620px;line-height:1.68;word-break:break-word}
+.rs-header{padding:26px 28px 22px}
+.rs-name{font-size:24px;font-weight:800;letter-spacing:-.3px;margin:0 0 4px}
+.rs-role{font-size:13px;font-weight:700;opacity:.92;margin:0 0 11px}
+.rs-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;opacity:.92}
+.rs-meta span{display:inline-flex;align-items:center;gap:4px}
+.rs-body{padding:22px 28px 28px;display:flex;flex-direction:column;gap:18px}
+.rs-section h4{font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--r-accent);margin:0 0 8px;padding-bottom:5px;border-bottom:1.5px solid var(--r-tint)}
+.rs-text{font-size:12px;color:#33485c;margin:0;white-space:pre-line}
+.rs-skills{display:flex;flex-wrap:wrap;gap:6px}
+.rs-skill-tag{background:var(--r-tint);color:var(--r-accent);border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700}
+.rs-exp-block{display:flex;flex-direction:column;gap:12px}
+.rs-exp-entry{padding-left:11px;border-left:2px solid var(--r-tint)}
+.rs-exp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rs-exp-head strong{font-size:13px;color:#1c3144}
+.rs-exp-head span{font-size:11px;color:#718598;font-weight:600}
+.rs-exp-org{font-size:11px;color:var(--r-accent);font-weight:700;margin:2px 0 4px}
+.rs-empty{font-size:11px;color:#93a4b4;font-style:italic;margin:0}
+/* Template 1: Classic */
+.resume-sheet.tpl-classic .rs-header{background:var(--r-accent);color:#fff}
+/* Template 2: Sidebar */
+.resume-sheet.tpl-sidebar{display:grid;grid-template-columns:195px minmax(0,1fr)}
+.resume-sheet.tpl-sidebar .rs-side{background:var(--r-tint);padding:24px 18px;display:flex;flex-direction:column;gap:18px;border-right:1px solid rgba(25,50,75,.07)}
+.resume-sheet.tpl-sidebar .rs-side .rs-name{font-size:21px;color:var(--r-accent)}
+.resume-sheet.tpl-sidebar .rs-side .rs-role{color:#354e66;font-size:12px;margin-bottom:0}
+.resume-sheet.tpl-sidebar .rs-side-meta{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#415b73}
+.resume-sheet.tpl-sidebar .rs-side h4{font-size:11px;font-weight:800;color:var(--r-accent);margin:0 0 7px;padding-bottom:4px;border-bottom:1px solid rgba(25,50,75,.12)}
+.resume-sheet.tpl-sidebar .rs-skill-tag{background:#fff;border:1px solid rgba(25,50,75,.09)}
+.resume-sheet.tpl-sidebar .rs-main{padding:24px 24px 28px;display:flex;flex-direction:column;gap:18px}
+/* Template 3: Clean */
+.resume-sheet.tpl-clean .rs-header{background:#fff;color:#1b3044;border-top:6px solid var(--r-accent);border-bottom:1px solid #e6edf3;padding-bottom:18px}
+.resume-sheet.tpl-clean .rs-role{color:var(--r-accent)}
+.resume-sheet.tpl-clean .rs-meta{color:#5c7287}
+.resume-sheet.tpl-clean .rs-section h4{border-bottom:2px solid var(--r-accent);display:inline-block;padding-right:14px}
+.resume-sheet.tpl-clean .rs-exp-entry{border-left:2px solid var(--r-accent)}
+.resume-privacy-note{margin-top:0}
+@media(max-width:1120px){
+  .resume-workspace{grid-template-columns:1fr}
+  .resume-preview-col{position:static}
+}
+@media(max-width:640px){
+  .resume-style-grid,.resume-form-grid{grid-template-columns:1fr}
+  .resume-sheet.tpl-sidebar{grid-template-columns:1fr}
+  .resume-sheet.tpl-sidebar .rs-side{border-right:0;border-bottom:1px solid rgba(25,50,75,.08)}
+  .rs-header,.rs-body{padding:18px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body.printing-resume{background:#fff!important}
+  body.printing-resume .sidebar,
+  body.printing-resume .topbar,
+  body.printing-resume .toast,
+  body.printing-resume .mobile-shade,
+  body.printing-resume .page:not(#page-jobs),
+  body.printing-resume #page-jobs > :not(#jobsPanelResume),
+  body.printing-resume .resume-toolbar,
+  body.printing-resume .resume-editor,
+  body.printing-resume .resume-preview-bar,
+  body.printing-resume .resume-privacy-note{display:none!important}
+  body.printing-resume .app-shell,
+  body.printing-resume .main-content,
+  body.printing-resume .pages,
+  body.printing-resume #page-jobs,
+  body.printing-resume #jobsPanelResume,
+  body.printing-resume .resume-workspace,
+  body.printing-resume .resume-preview-col{display:block!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important;position:static!important;overflow:visible!important}
+  body.printing-resume .resume-sheet{box-shadow:none!important;border:0!important;border-radius:0!important;min-height:0!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body.printing-resume .rs-exp-entry,
+  body.printing-resume .rs-section{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -103,6 +238,10 @@
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 21 6v6c0 6-4 9-9 11-5-2-9-5-9-11V6z"/><path d="m8 12 3 3 5-6"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 9V6a3 3 0 0 1 3-3h12M16 13h5v5h-5a2 2 0 0 1 0-5z"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-5V6h-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/></symbol>
   </svg>
 
   <div class="app-shell">
@@ -165,8 +304,13 @@
         </section>
 
         <section id="page-jobs" class="page" aria-labelledby="jobsTitle">
-          <div class="page-heading"><div><div class="eyebrow">REAL JOB SEARCH · 職涯重新出發</div><h1 id="jobsTitle">就業與技能媒合</h1><p>從你的技能和期待出發，直接前往真實求職網站查看最新職缺。</p></div><span class="demo-chip"><span class="status-dot"></span>已連結外部求職網站</span></div>
-          <div class="jobs-feature"><span class="feature-icon"><svg><use href="#i-briefcase"/></svg></span><div><span class="feature-mini">求職準備中心</span><h2>找到合適的工作，不必從零摸索。</h2><p>先探索工作方向，再前往求職網站確認職缺、薪資、條件與應徵方式；也可以先整理履歷。</p></div><button class="button button-outline" id="openResume" type="button">練習整理履歷 <svg><use href="#i-arrow"/></svg></button></div>
+          <div class="page-heading"><div><div class="eyebrow">REAL JOB SEARCH · 職涯重新出發</div><h1 id="jobsTitle">就業與技能媒合</h1><p>從你的技能和期待出發，設計專屬履歷並前往求職網站查看最新職缺。</p></div><span class="demo-chip"><span class="status-dot"></span>已連結外部求職網站</span></div>
+          <div class="jobs-subtabs" role="tablist" aria-label="就業功能切換">
+            <button type="button" class="jobs-subtab is-active" id="jobsTabSearch" role="tab" aria-selected="true" aria-controls="jobsPanelSearch" data-jobs-tab="search"><svg><use href="#i-search"/></svg><span>職缺搜尋與方向</span></button>
+            <button type="button" class="jobs-subtab" id="jobsTabResume" role="tab" aria-selected="false" aria-controls="jobsPanelResume" data-jobs-tab="resume"><svg><use href="#i-file"/></svg><span>我的履歷</span><span class="jobs-subtab-badge">履歷設計</span></button>
+          </div>
+          <div id="jobsPanelSearch" class="jobs-subpanel is-active" role="tabpanel" aria-labelledby="jobsTabSearch">
+          <div class="jobs-feature"><span class="feature-icon"><svg><use href="#i-briefcase"/></svg></span><div><span class="feature-mini">求職準備中心</span><h2>找到合適的工作，不必從零摸索。</h2><p>先整理一份清楚踏實的個人履歷，再前往求職網站確認職缺、薪資、條件與應徵方式。</p></div><button class="button button-outline" id="openResume" type="button">設計我的履歷 <svg><use href="#i-arrow"/></svg></button></div>
           <div class="rc-hero-panel">
             <div class="rc-section-top"><div><span class="section-overline">SEARCH LIVE JOB BOARDS</span><h2>搜尋真正的工作機會</h2></div><span class="rc-label">外部求職網站 · 依網站即時資料為準</span></div>
             <div class="rc-job-controls">
@@ -187,6 +331,99 @@
           <div class="rc-job-grid" id="jobList"></div>
           <div class="rc-bottom-pair"><div class="rc-mini-panel"><h3>想先補強技能？</h3><p>由官方職訓整合網探索開課資訊，確認課程時間、地區與資格。</p><a href="https://course.taiwanjobs.gov.tw/" target="_blank" rel="noopener noreferrer">查看職業訓練課程 ↗</a></div><div class="rc-mini-panel"><h3>需要有人協助找工作？</h3><p>可以到公立就業服務據點，詢問求職登記、職涯諮詢與職缺推介。</p><a href="https://job.taiwanjobs.gov.tw/internet/index/service_location.aspx" target="_blank" rel="noopener noreferrer">尋找就業服務據點 ↗</a></div></div>
           <div class="helper-note"><svg><use href="#i-shield"/></svg><div><strong>真實連結，但不是即時職缺資料庫</strong><p>本平台提供可使用的求職網站搜尋連結；職缺、薪資、工作地點與錄取條件均由外部網站提供並可能變動。本站未串接求職網站 API，也未取得任何企業的「友善雇主」認證。應徵前請以原網站最新公告為準，不要透過不明連結匯款或提供敏感資料。</p></div></div>
+          </div>
+
+          <div id="jobsPanelResume" class="jobs-subpanel" role="tabpanel" aria-labelledby="jobsTabResume">
+            <div class="resume-toolbar">
+              <div class="resume-toolbar-left">
+                <strong>我的履歷設計室</strong>
+                <span class="resume-save-status" id="resumeSaveStatus">僅保存於本機瀏覽器</span>
+              </div>
+              <div class="resume-toolbar-actions">
+                <button type="button" class="resume-subtle-btn" id="resumeLoadSample">載入撰寫範例</button>
+                <button type="button" class="resume-subtle-btn" id="resumeAddPlanTask">＋ 加入復歸計畫</button>
+                <button type="button" class="resume-subtle-btn danger" id="resumeClear"><svg><use href="#i-trash"/></svg> 清空履歷</button>
+              </div>
+            </div>
+
+            <div class="resume-workspace">
+              <div class="resume-editor">
+                <section class="resume-card" aria-label="履歷風格與配色">
+                  <div class="resume-card-head"><h3>1. 選擇版型與配色</h3><small>右側會即時套用預覽</small></div>
+                  <div class="resume-style-grid" id="resumeTemplates">
+                    <button type="button" class="resume-tpl-btn is-active" data-resume-tpl="classic"><strong>簡約商務</strong><span>深色標題橫幅，適合一般職缺與門市行政</span></button>
+                    <button type="button" class="resume-tpl-btn" data-resume-tpl="sidebar"><strong>清爽分欄</strong><span>左右雙欄排版，技能與聯絡資訊一目了然</span></button>
+                    <button type="button" class="resume-tpl-btn" data-resume-tpl="clean"><strong>重點條列</strong><span>清晰線條分區，適合現場、物流與技術職</span></button>
+                  </div>
+                  <div class="resume-color-row" id="resumeColors">
+                    <span class="resume-color-label">主題色：</span>
+                    <button type="button" class="resume-color-btn is-active" data-resume-color="blue"><span class="resume-color-dot" style="background:#255b8f"></span>深海藍</button>
+                    <button type="button" class="resume-color-btn" data-resume-color="green"><span class="resume-color-dot" style="background:#2b6e59"></span>松林綠</button>
+                    <button type="button" class="resume-color-btn" data-resume-color="slate"><span class="resume-color-dot" style="background:#3b4b5c"></span>暖岩灰</button>
+                    <button type="button" class="resume-color-btn" data-resume-color="warm"><span class="resume-color-dot" style="background:#7c5838"></span>溫潤褐</button>
+                  </div>
+                </section>
+
+                <section class="resume-card" aria-label="基本資料">
+                  <div class="resume-card-head"><h3>2. 基本資料</h3><small>皆為選填，可先填願意提供的聯絡方式</small></div>
+                  <div class="resume-form-grid">
+                    <label class="resume-field">姓名或稱呼<input type="text" id="resName" maxlength="40" placeholder="例如：林先生 / 林小安" autocomplete="off" /></label>
+                    <label class="resume-field">希望應徵職務<input type="text" id="resTargetRole" maxlength="60" placeholder="例如：餐飲內場／倉儲理貨人員" autocomplete="off" /></label>
+                    <label class="resume-field">希望工作地區<input type="text" id="resLocation" maxlength="40" placeholder="例如：新北市、桃園市" autocomplete="off" /></label>
+                    <label class="resume-field">可上班時間<select id="resAvailability"><option value="隨時可上班">隨時可上班</option><option value="一週內可報到">一週內可報到</option><option value="兩週內可報到">兩週內可報到</option><option value="可配合排班與輪班">可配合排班與輪班</option><option value="錄取後可彈性協調">錄取後可彈性協調</option></select></label>
+                    <label class="resume-field">聯絡電話<input type="tel" id="resPhone" maxlength="30" placeholder="例如：09xx-xxx-xxx（選填）" autocomplete="off" /></label>
+                    <label class="resume-field">電子信箱<input type="email" id="resEmail" maxlength="80" placeholder="例如：name@example.com（選填）" autocomplete="off" /></label>
+                  </div>
+                </section>
+
+                <section class="resume-card" aria-label="個人簡介">
+                  <div class="resume-card-head"><h3>3. 個人簡介／自我介紹</h3><small>把焦點放在目前能做的事與工作態度</small></div>
+                  <label class="resume-field full"><span class="sr-only">個人簡介內容</span><textarea id="resSummary" maxlength="600" placeholder="簡短說明你會什麼、希望應徵什麼工作，以及你願意配合與學習的態度…"></textarea></label>
+                  <div class="resume-inline-actions">
+                    <button type="button" class="resume-subtle-btn" id="resumeAutoSummary"><svg><use href="#i-spark"/></svg> 依已填資料生成草稿</button>
+                    <button type="button" class="resume-subtle-btn" id="resumeSampleSummary">套用簡短句型範本</button>
+                  </div>
+                </section>
+
+                <section class="resume-card" aria-label="專長與技能">
+                  <div class="resume-card-head"><h3>4. 專長與技能</h3><small>點選常見技能，或自行新增</small></div>
+                  <div class="resume-chip-list" id="resumeSkillPresets"></div>
+                  <div class="resume-custom-skill">
+                    <input type="text" id="resCustomSkill" maxlength="30" placeholder="輸入其他技能或證照，例如：中餐丙級、木工、基礎水電" autocomplete="off" />
+                    <button type="button" class="button button-outline" id="resumeAddSkill" style="padding:8px 13px;min-height:36px;font-size:12px">新增</button>
+                  </div>
+                  <div class="resume-custom-tags" id="resumeCustomTags"></div>
+                </section>
+
+                <section class="resume-card" aria-label="工作經驗與職業訓練">
+                  <div class="resume-card-head"><h3>5. 工作經驗／職業訓練</h3><small>職訓、打工、實習、志工都可以寫</small></div>
+                  <p class="resume-exp-hint">沒有完整職場年資也沒關係，重點是讓雇主看見你做過什麼、完成過哪些訓練或實作。</p>
+                  <div class="resume-exp-list" id="resumeExpList"></div>
+                  <button type="button" class="button button-outline resume-add-exp" id="resumeAddExp"><svg><use href="#i-plus"/></svg> 新增一筆工作或職訓經歷</button>
+                </section>
+
+                <section class="resume-card" aria-label="學歷與補充說明">
+                  <div class="resume-card-head"><h3>6. 學歷、證照與其他補充</h3><small>選填</small></div>
+                  <div class="resume-form-grid">
+                    <label class="resume-field full">學歷或訓練背景<input type="text" id="resEducation" maxlength="120" placeholder="例如：高職餐飲科畢／勞動部烘焙實務訓練班結業" autocomplete="off" /></label>
+                    <label class="resume-field full">證照、交通工具或其他說明<textarea id="resExtra" maxlength="400" placeholder="例如：備有機車駕照與自備機車、可配合早班與假日輪班、工作態度準時負責" style="min-height:68px"></textarea></label>
+                  </div>
+                </section>
+              </div>
+
+              <div class="resume-preview-col">
+                <div class="resume-preview-bar">
+                  <span>即時履歷預覽（A4 格式）</span>
+                  <div class="resume-preview-btns">
+                    <button type="button" class="button button-outline" id="copyResumeText"><svg><use href="#i-copy"/></svg> 複製純文字</button>
+                    <button type="button" class="button button-primary" id="printResume"><svg><use href="#i-print"/></svg> 列印／另存 PDF</button>
+                  </div>
+                </div>
+                <article id="resumePreview" class="resume-sheet tpl-classic" aria-label="履歷即時預覽"></article>
+                <div class="helper-note resume-privacy-note"><svg><use href="#i-shield"/></svg><div><strong>履歷隱私保護提醒</strong><p>你填寫的履歷只會保存在目前裝置的瀏覽器中，不會傳送到任何伺服器、AI 或外部求職網站。請勿填寫身分證字號、詳細戶籍地址或銀行帳號；若使用共用電腦，完成列印或複製後請點上方「清空履歷」。</p></div></div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="page-resources" class="page" aria-labelledby="resourceTitle">
@@ -775,10 +1012,438 @@
     $('#cancelTask').addEventListener('click',()=>dialog.close());
     $('#addTaskForm').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.currentTarget),title=String(data.get('title')||'').trim();if(!title)return;tasks.unshift({id:'t'+Date.now()+Math.random().toString(36).slice(2,6),title,category:String(data.get('category')),done:false});saveTasks();renderTasks();dialog.close();toast('新目標建立完成');});
   });
-  $('#openResume').addEventListener('click',()=>{
-    showDialog('履歷整理練習',`<p class="dialog-copy">試著把你的經驗整理成簡單的履歷摘要。內容僅在目前裝置上整理，不會上傳或送出給雇主。</p><form id="resumeForm" class="dialog-form"><label class="form-field">你曾經做過哪些工作或訓練？<textarea name="skills" placeholder="例如：烘焙課程、餐飲服務、搬運與理貨…" required maxlength="500"></textarea></label><label class="form-field">你想嘗試什麼類型的工作？<input name="goal" placeholder="例如：餐飲內場工作" maxlength="100" required/></label><div class="dialog-actions"><button class="button button-primary" type="submit">產生整理範例</button></div></form><div id="resumeResult"></div>`,'JOB PREPARATION');
-    $('#resumeForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget),skills=String(d.get('skills')).trim(),goal=String(d.get('goal')).trim();if(!skills||!goal)return;$('#resumeResult').innerHTML=`<div class="helper-note" style="margin-top:14px"><div><strong>履歷摘要初稿（請自行修改）</strong><p>我曾有 ${esc(skills)} 的相關經驗，希望應徵 ${esc(goal)}，願意持續學習、配合工作需求並累積實務能力。</p></div></div>`;});
+  // 我的履歷設計室（純本機儲存，不傳送任何個人資料到外部伺服器）
+  const resumeKey = 'restart_my_resume_v1';
+  const resumeColors = {
+    blue: { accent: '#255b8f', tint: '#edf4fb' },
+    green: { accent: '#2b6e59', tint: '#ebf6f1' },
+    slate: { accent: '#3b4b5c', tint: '#f0f3f6' },
+    warm: { accent: '#7c5838', tint: '#f8f2ec' }
+  };
+  const resumeSkillPresets = [
+    '餐飲備料', '門市收銀', '倉儲理貨', '搬運作業',
+    '環境清潔', '現場作業', '照顧服務', '基本電腦文書',
+    '機車駕照', '汽車駕照', '堆高機證照', '可配合輪班'
+  ];
+  const resumeSummaryTemplates = [
+    '做事踏實、重視準時出勤與團隊合作。願意從基礎工作開始學習並配合現場作業規範，希望能找到一份穩定長久的工作，持續累積實務經驗。',
+    '已完成相關技能訓練並具備實作基礎，能配合排班與交付事項，遇到不熟悉的工作流程會主動確認、認真改善，期待為團隊提供可靠協助。',
+    '個性沉穩、能吃苦耐勞並注重工作細節。目前生活作息穩定，具備良好體力與學習意願，希望能盡快投入工作並穩定發展。'
+  ];
+  const resumeBlank = () => ({
+    template: 'classic',
+    color: 'blue',
+    name: '',
+    targetRole: '',
+    location: '',
+    availability: '隨時可上班',
+    phone: '',
+    email: '',
+    summary: '',
+    skills: [],
+    experiences: [{ id: 'e1', org: '', role: '', period: '', detail: '' }],
+    education: '',
+    extra: ''
   });
+  const resumeSample = () => ({
+    template: 'classic',
+    color: 'blue',
+    name: '陳明安',
+    targetRole: '烘焙內場助手／餐飲備料人員',
+    location: '新北市、臺北市',
+    availability: '隨時可上班',
+    phone: '0912-345-678',
+    email: 'mingan.work@example.com',
+    summary: '近期完成烘焙與餐飲備料實作訓練，熟悉廚房清潔衛生、基本備料與烤箱流程。做事細心、準時出勤、能配合早班與假日輪班，希望在穩定的餐飲環境中踏實累積專業能力。',
+    skills: ['餐飲備料', '環境清潔', '機車駕照', '可配合輪班', '烘焙丙級訓練'],
+    experiences: [
+      { id: 's1', org: '勞動部職訓中心・烘焙實務班', role: '職業訓練結業學員', period: '2026/06 – 2026/09', detail: '完成 240 小時麵包與西點實作訓練，熟悉麵團發酵、原料秤量、器具消毒與工作台面清潔。' },
+      { id: 's2', org: '在地自助餐店（兼職）', role: '廚房備料與清潔助手', period: '2025/11 – 2026/05', detail: '負責每日食材清洗切配、餐具整理、廚房動線維護與打烊清潔，全勤配合班表。' }
+    ],
+    education: '高職畢業／烘焙實務職業訓練結業',
+    extra: '備有普通重型機車與駕照，通勤方便；可配合早班與假日排班。'
+  });
+  function loadResume() {
+    try {
+      const raw = localStorage.getItem(resumeKey);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object') {
+          const base = resumeBlank();
+          return {
+            ...base,
+            ...obj,
+            template: ['classic', 'sidebar', 'clean'].includes(obj.template) ? obj.template : 'classic',
+            color: resumeColors[obj.color] ? obj.color : 'blue',
+            skills: Array.isArray(obj.skills) ? obj.skills.filter(s => typeof s === 'string' && s.trim()).slice(0, 20) : [],
+            experiences: Array.isArray(obj.experiences) && obj.experiences.length
+              ? obj.experiences.slice(0, 8).map((x, idx) => ({
+                  id: String(x?.id || 'e' + idx),
+                  org: String(x?.org || ''),
+                  role: String(x?.role || ''),
+                  period: String(x?.period || ''),
+                  detail: String(x?.detail || '')
+                }))
+              : base.experiences
+          };
+        }
+      }
+    } catch (e) {}
+    return resumeBlank();
+  }
+  let resumeData = loadResume();
+  let summaryTplIdx = 0;
+
+  function saveResume() {
+    try {
+      localStorage.setItem(resumeKey, JSON.stringify(resumeData));
+      const st = $('#resumeSaveStatus');
+      if (st) st.textContent = '已自動保存於本機';
+    } catch (e) {
+      toast('目前瀏覽器無法儲存履歷，關閉頁面後可能遺失');
+    }
+  }
+  function switchJobsTab(tab) {
+    const isResume = tab === 'resume';
+    $$('[data-jobs-tab]').forEach(btn => {
+      const active = btn.dataset.jobsTab === tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    $('#jobsPanelSearch').classList.toggle('is-active', !isResume);
+    $('#jobsPanelResume').classList.toggle('is-active', isResume);
+  }
+  $$('[data-jobs-tab]').forEach(btn => btn.addEventListener('click', () => switchJobsTab(btn.dataset.jobsTab)));
+  $('#openResume').addEventListener('click', () => {
+    switchJobsTab('resume');
+    $('#page-jobs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function syncResumeInputs() {
+    $('#resName').value = resumeData.name;
+    $('#resTargetRole').value = resumeData.targetRole;
+    $('#resLocation').value = resumeData.location;
+    $('#resAvailability').value = resumeData.availability || '隨時可上班';
+    $('#resPhone').value = resumeData.phone;
+    $('#resEmail').value = resumeData.email;
+    $('#resSummary').value = resumeData.summary;
+    $('#resEducation').value = resumeData.education;
+    $('#resExtra').value = resumeData.extra;
+    $$('[data-resume-tpl]').forEach(b => b.classList.toggle('is-active', b.dataset.resumeTpl === resumeData.template));
+    $$('[data-resume-color]').forEach(b => b.classList.toggle('is-active', b.dataset.resumeColor === resumeData.color));
+    renderResumeSkills();
+    renderResumeExpEditor();
+    renderResumePreview();
+  }
+
+  function renderResumeSkills() {
+    $('#resumeSkillPresets').innerHTML = resumeSkillPresets.map(skill => {
+      const active = resumeData.skills.includes(skill);
+      return `<button type="button" class="resume-skill-chip ${active ? 'is-selected' : ''}" data-preset-skill="${esc(skill)}">${active ? '✓ ' : '＋ '}${esc(skill)}</button>`;
+    }).join('');
+    const customs = resumeData.skills.filter(s => !resumeSkillPresets.includes(s));
+    $('#resumeCustomTags').innerHTML = customs.map(skill =>
+      `<span class="resume-custom-tag">${esc(skill)}<button type="button" data-remove-skill="${esc(skill)}" aria-label="移除技能 ${esc(skill)}">×</button></span>`
+    ).join('');
+  }
+
+  function renderResumeExpEditor() {
+    $('#resumeExpList').innerHTML = resumeData.experiences.map((exp, idx) => `
+      <div class="resume-exp-item" data-exp-id="${esc(exp.id)}">
+        <div class="resume-exp-top">
+          <span>經歷／訓練 ${idx + 1}</span>
+          ${resumeData.experiences.length > 1 ? `<button type="button" class="resume-exp-remove" data-remove-exp="${esc(exp.id)}">移除</button>` : ''}
+        </div>
+        <div class="resume-form-grid">
+          <label class="resume-field">單位或職訓名稱<input type="text" data-exp-field="org" maxlength="80" value="${esc(exp.org)}" placeholder="例如：職訓中心／門市／物流公司" /></label>
+          <label class="resume-field">職務或課程<input type="text" data-exp-field="role" maxlength="60" value="${esc(exp.role)}" placeholder="例如：備料助手／理貨人員／學員" /></label>
+          <label class="resume-field full">期間<input type="text" data-exp-field="period" maxlength="40" value="${esc(exp.period)}" placeholder="例如：2025/08 – 2026/02 或 2026年 結業" /></label>
+          <label class="resume-field full">負責內容或學習成果<textarea data-exp-field="detail" maxlength="320" placeholder="簡短寫下你負責的工作項目、熟悉的工具或完成的作品…" style="min-height:66px">${esc(exp.detail)}</textarea></label>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderResumePreview() {
+    const sheet = $('#resumePreview');
+    const palette = resumeColors[resumeData.color] || resumeColors.blue;
+    sheet.className = 'resume-sheet tpl-' + resumeData.template;
+    sheet.style.setProperty('--r-accent', palette.accent);
+    sheet.style.setProperty('--r-tint', palette.tint);
+
+    const name = resumeData.name.trim() || '你的姓名或稱呼';
+    const role = resumeData.targetRole.trim() || '希望應徵職務（例如：餐飲內場、倉儲理貨）';
+    const metaItems = [
+      resumeData.location.trim() ? '📍 ' + resumeData.location.trim() : '',
+      resumeData.availability.trim() ? '🕒 ' + resumeData.availability.trim() : '',
+      resumeData.phone.trim() ? '📞 ' + resumeData.phone.trim() : '',
+      resumeData.email.trim() ? '✉ ' + resumeData.email.trim() : ''
+    ].filter(Boolean);
+
+    const filledExps = resumeData.experiences.filter(e => e.org.trim() || e.role.trim() || e.period.trim() || e.detail.trim());
+    const skillsHtml = resumeData.skills.length
+      ? `<div class="rs-skills">${resumeData.skills.map(s => `<span class="rs-skill-tag">${esc(s)}</span>`).join('')}</div>`
+      : '<p class="rs-empty">可於左側點選或新增你的專長與技能</p>';
+
+    const summaryHtml = resumeData.summary.trim()
+      ? `<p class="rs-text">${esc(resumeData.summary.trim())}</p>`
+      : '<p class="rs-empty">尚未填寫個人簡介，可於左側輸入或點「依已填資料生成草稿」</p>';
+
+    const expHtml = filledExps.length
+      ? `<div class="rs-exp-block">${filledExps.map(e => `
+          <div class="rs-exp-entry">
+            <div class="rs-exp-head">
+              <strong>${esc(e.role.trim() || e.org.trim() || '工作／訓練經歷')}</strong>
+              ${e.period.trim() ? `<span>${esc(e.period.trim())}</span>` : ''}
+            </div>
+            ${e.role.trim() && e.org.trim() ? `<div class="rs-exp-org">${esc(e.org.trim())}</div>` : ''}
+            ${e.detail.trim() ? `<p class="rs-text">${esc(e.detail.trim())}</p>` : ''}
+          </div>`).join('')}</div>`
+      : '<p class="rs-empty">可填入過去的工作、打工、職業訓練或志工經驗</p>';
+
+    const eduSection = resumeData.education.trim()
+      ? `<section class="rs-section"><h4>學歷與訓練背景</h4><p class="rs-text">${esc(resumeData.education.trim())}</p></section>`
+      : '';
+    const extraSection = resumeData.extra.trim()
+      ? `<section class="rs-section"><h4>證照與補充說明</h4><p class="rs-text">${esc(resumeData.extra.trim())}</p></section>`
+      : '';
+
+    if (resumeData.template === 'sidebar') {
+      sheet.innerHTML = `
+        <aside class="rs-side">
+          <div>
+            <h3 class="rs-name">${esc(name)}</h3>
+            <p class="rs-role">${esc(role)}</p>
+          </div>
+          <div>
+            <h4>聯絡與可上班時間</h4>
+            <div class="rs-side-meta">${metaItems.length ? metaItems.map(m => `<span>${esc(m)}</span>`).join('') : '<span class="rs-empty">尚未填寫聯絡方式</span>'}</div>
+          </div>
+          <div>
+            <h4>專長與技能</h4>
+            ${skillsHtml}
+          </div>
+          ${extraSection}
+        </aside>
+        <div class="rs-main">
+          <section class="rs-section"><h4>個人簡介</h4>${summaryHtml}</section>
+          <section class="rs-section"><h4>工作經驗與職業訓練</h4>${expHtml}</section>
+          ${eduSection}
+        </div>`;
+    } else {
+      sheet.innerHTML = `
+        <header class="rs-header">
+          <h3 class="rs-name">${esc(name)}</h3>
+          <p class="rs-role">${esc(role)}</p>
+          <div class="rs-meta">${metaItems.map(m => `<span>${esc(m)}</span>`).join('')}</div>
+        </header>
+        <div class="rs-body">
+          <section class="rs-section"><h4>個人簡介</h4>${summaryHtml}</section>
+          <section class="rs-section"><h4>專長與技能</h4>${skillsHtml}</section>
+          <section class="rs-section"><h4>工作經驗與職業訓練</h4>${expHtml}</section>
+          ${eduSection}
+          ${extraSection}
+        </div>`;
+    }
+  }
+
+  function buildPlainTextResume() {
+    const lines = [];
+    lines.push(resumeData.name.trim() || '個人履歷');
+    if (resumeData.targetRole.trim()) lines.push('希望應徵職務：' + resumeData.targetRole.trim());
+    const contact = [
+      resumeData.location.trim() ? '希望地區：' + resumeData.location.trim() : '',
+      resumeData.availability.trim() ? '可上班時間：' + resumeData.availability.trim() : '',
+      resumeData.phone.trim() ? '聯絡電話：' + resumeData.phone.trim() : '',
+      resumeData.email.trim() ? '電子信箱：' + resumeData.email.trim() : ''
+    ].filter(Boolean);
+    if (contact.length) lines.push(contact.join(' ｜ '));
+    if (resumeData.summary.trim()) {
+      lines.push('', '【個人簡介】', resumeData.summary.trim());
+    }
+    if (resumeData.skills.length) {
+      lines.push('', '【專長與技能】', resumeData.skills.join('、'));
+    }
+    const filledExps = resumeData.experiences.filter(e => e.org.trim() || e.role.trim() || e.period.trim() || e.detail.trim());
+    if (filledExps.length) {
+      lines.push('', '【工作經驗與職業訓練】');
+      filledExps.forEach(e => {
+        const head = [e.role.trim(), e.org.trim()].filter(Boolean).join(' @ ') || '工作／訓練經歷';
+        lines.push('・' + head + (e.period.trim() ? `（${e.period.trim()}）` : ''));
+        if (e.detail.trim()) lines.push('  ' + e.detail.trim().replace(/\n/g, '\n  '));
+      });
+    }
+    if (resumeData.education.trim()) {
+      lines.push('', '【學歷與訓練背景】', resumeData.education.trim());
+    }
+    if (resumeData.extra.trim()) {
+      lines.push('', '【證照與補充說明】', resumeData.extra.trim());
+    }
+    return lines.join('\n');
+  }
+
+  const fieldMap = [
+    ['resName', 'name'], ['resTargetRole', 'targetRole'], ['resLocation', 'location'],
+    ['resAvailability', 'availability'], ['resPhone', 'phone'], ['resEmail', 'email'],
+    ['resSummary', 'summary'], ['resEducation', 'education'], ['resExtra', 'extra']
+  ];
+  fieldMap.forEach(([id, key]) => {
+    const el = $('#' + id);
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+      resumeData[key] = el.value;
+      saveResume();
+      renderResumePreview();
+    });
+  });
+
+  $('#resumeTemplates').addEventListener('click', e => {
+    const b = e.target.closest('[data-resume-tpl]');
+    if (!b) return;
+    resumeData.template = b.dataset.resumeTpl;
+    $$('[data-resume-tpl]').forEach(el => el.classList.toggle('is-active', el === b));
+    saveResume();
+    renderResumePreview();
+  });
+  $('#resumeColors').addEventListener('click', e => {
+    const b = e.target.closest('[data-resume-color]');
+    if (!b) return;
+    resumeData.color = b.dataset.resumeColor;
+    $$('[data-resume-color]').forEach(el => el.classList.toggle('is-active', el === b));
+    saveResume();
+    renderResumePreview();
+  });
+  $('#resumeSkillPresets').addEventListener('click', e => {
+    const b = e.target.closest('[data-preset-skill]');
+    if (!b) return;
+    const skill = b.dataset.presetSkill;
+    if (resumeData.skills.includes(skill)) {
+      resumeData.skills = resumeData.skills.filter(s => s !== skill);
+    } else if (resumeData.skills.length < 20) {
+      resumeData.skills.push(skill);
+    } else {
+      toast('最多可選擇 20 項技能');
+      return;
+    }
+    saveResume();
+    renderResumeSkills();
+    renderResumePreview();
+  });
+  function addCustomSkill() {
+    const input = $('#resCustomSkill');
+    const val = input.value.trim().slice(0, 30);
+    if (!val) return;
+    if (resumeData.skills.includes(val)) { toast('這項技能已在清單中'); input.value = ''; return; }
+    if (resumeData.skills.length >= 20) { toast('最多可新增 20 項技能'); return; }
+    resumeData.skills.push(val);
+    input.value = '';
+    saveResume();
+    renderResumeSkills();
+    renderResumePreview();
+  }
+  $('#resumeAddSkill').addEventListener('click', addCustomSkill);
+  $('#resCustomSkill').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); addCustomSkill(); }
+  });
+  $('#resumeCustomTags').addEventListener('click', e => {
+    const b = e.target.closest('[data-remove-skill]');
+    if (!b) return;
+    resumeData.skills = resumeData.skills.filter(s => s !== b.dataset.removeSkill);
+    saveResume();
+    renderResumeSkills();
+    renderResumePreview();
+  });
+  $('#resumeExpList').addEventListener('input', e => {
+    const field = e.target.dataset.expField;
+    if (!field) return;
+    const item = e.target.closest('[data-exp-id]');
+    if (!item) return;
+    const exp = resumeData.experiences.find(x => x.id === item.dataset.expId);
+    if (!exp) return;
+    exp[field] = e.target.value;
+    saveResume();
+    renderResumePreview();
+  });
+  $('#resumeExpList').addEventListener('click', e => {
+    const b = e.target.closest('[data-remove-exp]');
+    if (!b || resumeData.experiences.length <= 1) return;
+    resumeData.experiences = resumeData.experiences.filter(x => x.id !== b.dataset.removeExp);
+    saveResume();
+    renderResumeExpEditor();
+    renderResumePreview();
+  });
+  $('#resumeAddExp').addEventListener('click', () => {
+    if (resumeData.experiences.length >= 8) { toast('最多可新增 8 筆工作或職訓經歷'); return; }
+    resumeData.experiences.push({ id: 'e' + Date.now() + Math.random().toString(36).slice(2, 5), org: '', role: '', period: '', detail: '' });
+    saveResume();
+    renderResumeExpEditor();
+    renderResumePreview();
+  });
+  $('#resumeAutoSummary').addEventListener('click', () => {
+    const role = resumeData.targetRole.trim();
+    const skills = resumeData.skills.slice(0, 4);
+    const avail = resumeData.availability.trim();
+    const firstExp = resumeData.experiences.find(x => x.org.trim() || x.role.trim());
+    const parts = [];
+    if (firstExp) {
+      const expDesc = [firstExp.org.trim(), firstExp.role.trim()].filter(Boolean).join('（') + (firstExp.org.trim() && firstExp.role.trim() ? '）' : '');
+      parts.push(`曾有 ${expDesc} 的實務或訓練經驗。`);
+    }
+    if (skills.length) parts.push(`具備 ${skills.join('、')} 等能力。`);
+    parts.push(role ? `目前希望應徵「${role}」相關工作，重視準時出勤與團隊合作，願意從基礎做起並持續學習。` : '目前希望尋找穩定踏實的工作機會，重視準時出勤與團隊合作，願意持續學習並配合現場作業規範。');
+    if (avail) parts.push(`目前${avail}，期待有機會面談說明。`);
+    resumeData.summary = parts.join('');
+    $('#resSummary').value = resumeData.summary;
+    saveResume();
+    renderResumePreview();
+    toast('已依目前填寫內容生成簡介草稿，可自由修改');
+  });
+  $('#resumeSampleSummary').addEventListener('click', () => {
+    resumeData.summary = resumeSummaryTemplates[summaryTplIdx % resumeSummaryTemplates.length];
+    summaryTplIdx += 1;
+    $('#resSummary').value = resumeData.summary;
+    saveResume();
+    renderResumePreview();
+    toast('已套用簡短句型範本');
+  });
+  $('#resumeLoadSample').addEventListener('click', () => {
+    const hasInput = resumeData.name || resumeData.targetRole || resumeData.summary || resumeData.skills.length;
+    if (hasInput && !confirm('要載入範例履歷嗎？這會覆蓋你目前編輯中的欄位。')) return;
+    resumeData = resumeSample();
+    saveResume();
+    syncResumeInputs();
+    toast('已載入撰寫範例，可以直接修改成自己的內容');
+  });
+  $('#resumeClear').addEventListener('click', () => {
+    if (!confirm('確定要清空此瀏覽器儲存的全部履歷內容嗎？')) return;
+    resumeData = resumeBlank();
+    saveResume();
+    syncResumeInputs();
+    toast('已清空履歷內容');
+  });
+  $('#resumeAddPlanTask').addEventListener('click', () => {
+    const title = '完成並匯出我的個人履歷';
+    if (tasks.some(t => t.title === title && !t.done)) { toast('這項任務已在個人復歸計畫中'); return; }
+    tasks.unshift({ id: 'res' + Date.now(), title, category: '就業準備', done: false });
+    saveTasks();
+    renderTasks();
+    toast('已加入個人復歸計畫');
+  });
+  $('#copyResumeText').addEventListener('click', async () => {
+    const text = buildPlainTextResume();
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('已複製純文字履歷，可直接貼到求職網或訊息中');
+    } catch (e) {
+      showDialog('純文字履歷（可全選複製）', `<textarea class="form-field" readonly style="width:100%;min-height:240px;padding:12px;border:1px solid #dbe4ec;border-radius:10px;font:inherit;font-size:12px;line-height:1.65;box-sizing:border-box">${esc(text)}</textarea>`, 'MY RESUME');
+    }
+  });
+  $('#printResume').addEventListener('click', () => {
+    document.body.classList.add('printing-resume');
+    const cleanup = () => document.body.classList.remove('printing-resume');
+    window.addEventListener('afterprint', cleanup, { once: true });
+    window.print();
+  });
+  syncResumeInputs();
 
   function renderJobs(){const term=$('#jobSearch').value.trim().toLowerCase();const region=$('#jobRegion').value;const filtered=jobs.filter(x=>(jobFilter==='all'||x.category===jobFilter)&&[x.title,x.hint,x.category,...x.keywords].join(' ').toLowerCase().includes(term));
     const combined=[($('#jobSearch').value||'').trim(),region].filter(Boolean).join(' ');
