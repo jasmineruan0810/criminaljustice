@@ -1,0 +1,16 @@
+# Environment & secrets
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.secret
+
+# Vercel & dependencies
+.vercel/
+node_modules/
+
+# Logs & OS files
+*.log
+.DS_Store
