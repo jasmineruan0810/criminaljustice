@@ -35,7 +35,7 @@ All persistence uses browser `localStorage` wrapped in `try/catch` blocks so the
 ### Vercel + Gemini Backend (`api/`)
 - `api/status.js` (`GET /api/status`): returns `{ "ai": boolean, "provider": "gemini", "model": string }` based on `GEMINI_API_KEY`.
 - `api/chat.js` (`POST /api/chat`): enforces same-origin (`Origin` vs `Host`), request size/shape validation, per-IP in-memory rate limiting (12 req/min per warm instance), and crisis interception before calling Gemini REST API (`generativelanguage.googleapis.com/v1beta/models/<model>:generateContent` via `x-goog-api-key` header).
-- `api/_lib/assistant.js`: shared config (`DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite'`), `SYSTEM_PROMPT`, crisis keywords/response, history normalization (`assistant` -> `model`, merging consecutive roles), and Gemini REST client. Files under `api/_lib/` are not exposed as Vercel routes.
+- `api/_lib/assistant.js`: shared config (`DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen'`), `SYSTEM_PROMPT`, crisis keywords/response, history normalization (`assistant` -> `model`, merging consecutive roles), and Gemini REST client. Files under `api/_lib/` are not exposed as Vercel routes.
 - `vercel.json`: sets `api/chat.js` `maxDuration: 30` and applies `X-Robots-Tag: noindex, nofollow` alongside basic security headers.
 
 **Privacy invariant**: Only the user's chat text and recent `chatHistory` (up to 6 entries) may be sent to `/api/chat`. Never send `tasks`, `resourceStars`, or `finance` records to the backend.

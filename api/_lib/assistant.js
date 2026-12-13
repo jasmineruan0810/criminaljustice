@@ -1,4 +1,4 @@
-export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
+export const DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen';
 
 const MAX_BODY_BYTES = 16384;
 const MAX_MESSAGE_LENGTH = 550;
@@ -162,6 +162,13 @@ export function buildGeminiContents(message, history) {
 
 export async function callGemini({ apiKey, model, message, history }) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const generationConfig = {
+    maxOutputTokens: 4096,
+  };
+  if (model.startsWith('gemini-4')) {
+    generationConfig.thinkingConfig = { thinkingLevel: 'LOW' };
+  }
+
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: {
@@ -173,9 +180,7 @@ export async function callGemini({ apiKey, model, message, history }) {
         parts: [{ text: SYSTEM_PROMPT }],
       },
       contents: buildGeminiContents(message, history),
-      generationConfig: {
-        maxOutputTokens: 1400,
-      },
+      generationConfig,
     }),
     signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
   });
