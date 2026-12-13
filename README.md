@@ -8,7 +8,8 @@
 - `public/robots.txt`：禁止搜尋引擎抓取示範站
 - `api/status.js`：`GET /api/status` 回報是否已設定 Gemini API Key
 - `api/chat.js`：`POST /api/chat` 驗證請求、攔截高風險自傷危機、限流並呼叫 Gemini REST API
-- `api/_lib/assistant.js`：系統提示詞、危機偵測、輸入消毒與 Gemini 請求封裝
+- `api/reminder.js`：`GET /api/reminder` 動態生成首頁「給自己的小提醒」溫暖語句（伺服器端呼叫 Gemini，離線／失敗自動降級）
+- `api/_lib/assistant.js`：系統提示詞、危機偵測、輸入消毒、提醒生成與 Gemini 請求封裝
 - `vercel.json`：`api/chat.js` 執行時間與 `X-Robots-Tag: noindex, nofollow` 等安全標頭
 
 ## 部署到 Vercel

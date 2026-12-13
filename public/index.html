@@ -71,6 +71,13 @@
   .sidebar{width:var(--sidebar-w);flex:0 0 var(--sidebar-w);transition:margin-left .22s ease,opacity .18s ease}
   .app-shell.sidebar-collapsed .sidebar{margin-left:calc(var(--sidebar-w) * -1);opacity:0;pointer-events:none;border-right-color:transparent}
 }
+/* v4.2 — dynamic home reminder */
+.tip-quote{white-space:pre-line;transition:opacity .2s ease}
+.tip-quote.is-loading{opacity:.55}
+.tip-refresh{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #d9e7f4;background:rgba(255,255,255,.78);color:#4f7fa9;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;transition:background .18s,border-color .18s,opacity .18s;white-space:nowrap}
+.tip-refresh svg{width:13px;height:13px}
+.tip-refresh:hover:not(:disabled){background:#fff;border-color:#b7d3eb;color:var(--blue-dark)}
+.tip-refresh:disabled{opacity:.55;cursor:wait}
 </style>
 </head>
 <body>
@@ -146,7 +153,8 @@
           </section>
           <div class="home-bottom-grid">
             <section class="panel tasks-panel" aria-labelledby="todayTasksHeading"><div class="panel-title-row"><div><div class="section-overline">MY JOURNEY</div><h2 id="todayTasksHeading">我的近期計畫</h2></div><button type="button" class="text-button" data-goto="plan">查看全部 <svg><use href="#i-chevron"/></svg></button></div><div class="home-progress-row"><span>目標完成進度</span><strong id="homeProgressText">0 / 0</strong></div><div class="progress-track"><div id="homeProgressFill" class="progress-fill"></div></div><div id="homeTaskList" class="home-task-list"></div></section>
-            <section class="panel tip-panel" aria-labelledby="tipHeading"><div class="tip-heading"><span class="tip-symbol"><svg><use href="#i-spark"/></svg></span><div><div class="section-overline">A LITTLE REMINDER</div><h2 id="tipHeading">給自己的小提醒</h2></div></div><div class="quote-mark">“</div><p class="tip-quote">不需要一次把所有事情做好。<br/>今天完成一小件事，就是前進。</p><div class="tip-footer"><span>循自己的步調，慢慢來就好。</span><span class="tip-flower">✳</span></div></section>
+            <section class="panel tip-panel" aria-labelledby="tipHeading"><div class="tip-heading"><span class="tip-symbol"><svg><use href="#i-spark"/></svg></span><div><div class="section-overline">A LITTLE REMINDER</div><h2 id="tipHeading">給自己的小提醒</h2></div><button type="button" id="refreshReminder" class="tip-refresh" aria-label="換一句小提醒" title="換一句鼓勵小提醒"><svg><use href="#i-refresh"/></svg><span>換一句</span></button></div><div class="quote-mark">“</div><p class="tip-quote" id="tipQuote" aria-live="polite">不需要一次把所有事情做好。
+今天完成一小件事，就是前進。</p><div class="tip-footer"><span id="tipFooter">循自己的步調，慢慢來就好。</span><span class="tip-flower">✳</span></div></section>
           </div>
           <div class="bottom-disclaimer">這是 RE:START 功能展示原型，所有職缺與資源卡片均為示意內容，非即時服務或正式轉介。</div>
         </section>
@@ -695,6 +703,56 @@
   syncSidebarUI();
   const today=new Intl.DateTimeFormat('zh-TW',{month:'long',day:'numeric',weekday:'long'}).format(new Date());
   $('#todayLabel').textContent=today;
+
+  const localReminders = [
+    {quote:'不需要一次把所有事情做好。\n今天完成一小件事，就是前進。',footer:'循自己的步調，慢慢來就好。'},
+    {quote:'把今天的飯吃好、把眼前的事安頓好，\n這些日常本身，就是站穩的力量。',footer:'每一份穩定，都值得被看見。'},
+    {quote:'累的時候可以停下來喘口氣，\n休息不是退步，是為了走得更遠。',footer:'給自己一點溫柔的空間。'},
+    {quote:'不用急著和誰比較進度，\n只要今天比昨天踏實一點，就已經很好。',footer:'你正走在屬於自己的路上。'},
+    {quote:'不知道怎麼辦的時候，願意開口問一步，\n就已經比獨自硬撐更有力量。',footer:'你不需要一個人扛下所有事。'},
+    {quote:'新的生活不是一夜成形，\n而是在每個平凡的日子裡慢慢長出來的。',footer:'一步一步來，時間會站在你這邊。'}
+  ];
+  let reminderBusy=false, lastReminderQuote='';
+  function pickLocalReminder(){
+    const pool=localReminders.filter(r=>r.quote!==lastReminderQuote);
+    return (pool.length?pool:localReminders)[Math.floor(Math.random()*(pool.length||localReminders.length))];
+  }
+  function applyReminder(item){
+    if(!item||!item.quote)return;
+    lastReminderQuote=item.quote;
+    $('#tipQuote').textContent=item.quote;
+    if(item.footer)$('#tipFooter').textContent=item.footer;
+  }
+  async function loadDynamicReminder(){
+    if(reminderBusy)return;
+    reminderBusy=true;
+    const btn=$('#refreshReminder'), qEl=$('#tipQuote');
+    if(btn)btn.disabled=true;
+    if(qEl)qEl.classList.add('is-loading');
+    try{
+      if(location.protocol==='file:'){
+        applyReminder(pickLocalReminder());
+      }else{
+        const res=await fetch('/api/reminder',{cache:'no-store',signal:AbortSignal.timeout(12000)});
+        if(!res.ok)throw new Error('unavailable');
+        const data=await res.json();
+        if(data&&typeof data.quote==='string'&&data.quote.trim()){
+          applyReminder({quote:data.quote.trim(),footer:typeof data.footer==='string'?data.footer.trim():''});
+        }else{
+          applyReminder(pickLocalReminder());
+        }
+      }
+    }catch(e){
+      applyReminder(pickLocalReminder());
+    }finally{
+      if(qEl)qEl.classList.remove('is-loading');
+      if(btn)btn.disabled=false;
+      reminderBusy=false;
+    }
+  }
+  $('#refreshReminder').addEventListener('click',loadDynamicReminder);
+  applyReminder(pickLocalReminder());
+  if(location.protocol!=='file:')loadDynamicReminder();
 
   function renderTasks(){
     const total=tasks.length,done=tasks.filter(t=>t.done).length,percent=total?Math.round(done/total*100):0;

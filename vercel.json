@@ -3,6 +3,9 @@
   "functions": {
     "api/chat.js": {
       "maxDuration": 30
+    },
+    "api/reminder.js": {
+      "maxDuration": 20
     }
   },
   "headers": [

@@ -82,31 +82,32 @@ export function isAllowedOrigin(req) {
   }
 }
 
-export function checkRateLimit(req) {
+export function checkRateLimit(req, { bucket = 'chat', maxRequests = RATE_LIMIT_MAX_REQUESTS } = {}) {
   const forwarded = req.headers?.['x-forwarded-for'];
   const clientIp =
     (typeof forwarded === 'string' && forwarded.split(',')[0].trim()) ||
     String(req.headers?.['x-real-ip'] || req.socket?.remoteAddress || 'unknown');
+  const bucketKey = `${bucket}:${clientIp}`;
 
   const now = Date.now();
   const cutoff = now - RATE_LIMIT_WINDOW_MS;
 
   if (rateLimitBuckets.size > 500) {
-    for (const [ip, timestamps] of rateLimitBuckets.entries()) {
+    for (const [key, timestamps] of rateLimitBuckets.entries()) {
       const recent = timestamps.filter((t) => t > cutoff);
-      if (recent.length) rateLimitBuckets.set(ip, recent);
-      else rateLimitBuckets.delete(ip);
+      if (recent.length) rateLimitBuckets.set(key, recent);
+      else rateLimitBuckets.delete(key);
     }
   }
 
-  const timestamps = (rateLimitBuckets.get(clientIp) || []).filter((t) => t > cutoff);
-  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
-    rateLimitBuckets.set(clientIp, timestamps);
+  const timestamps = (rateLimitBuckets.get(bucketKey) || []).filter((t) => t > cutoff);
+  if (timestamps.length >= maxRequests) {
+    rateLimitBuckets.set(bucketKey, timestamps);
     return { allowed: false, retryAfterSec: Math.ceil((timestamps[0] + RATE_LIMIT_WINDOW_MS - now) / 1000) };
   }
 
   timestamps.push(now);
-  rateLimitBuckets.set(clientIp, timestamps);
+  rateLimitBuckets.set(bucketKey, timestamps);
   return { allowed: true, retryAfterSec: 0 };
 }
 
@@ -225,6 +226,156 @@ async function requestGeminiModel({ apiKey, model, contents, timeoutMs }) {
 function shouldFallback(err) {
   if (!err?.upstreamStatus) return true;
   return FALLBACK_ELIGIBLE_STATUSES.has(err.upstreamStatus);
+}
+
+const REMINDER_THEMES = [
+  '今天完成一件小事就夠了',
+  '按照自己的步調慢慢建立生活節奏',
+  '允許自己偶爾感到累，休息也是前進的一部分',
+  '把注意力放在今天能掌握的小事上',
+  '不需要一次把所有問題都解決',
+  '每一次願意嘗試，都在替未來累積力量',
+  '照顧好一頓飯與一次睡眠，也是一種穩定',
+  '不急著和別人比較，專注自己的下一步',
+  '遇到卡關時，尋求協助本身就是成熟與勇敢',
+  '新的生活習慣是一天一天疊出來的',
+  '今天比昨天多一點平靜，就值得肯定',
+  '把大目標拆成做得到的小步驟，心會踏實很多',
+];
+
+export const FALLBACK_REMINDERS = [
+  { quote: '不需要一次把所有事情做好。\n今天完成一小件事，就是前進。', footer: '循自己的步調，慢慢來就好。' },
+  { quote: '把今天的飯吃好、把眼前的事安頓好，\n這些日常本身，就是站穩的力量。', footer: '每一份穩定，都值得被看見。' },
+  { quote: '累的時候可以停下來喘口氣，\n休息不是退步，是為了走得更遠。', footer: '給自己一點溫柔的空間。' },
+  { quote: '不用急著和誰比較進度，\n只要今天比昨天踏實一點，就已經很好。', footer: '你正走在屬於自己的路上。' },
+  { quote: '不知道怎麼辦的時候，願意開口問一步，\n就已經比獨自硬撐更有力量。', footer: '你不需要一個人扛下所有事。' },
+  { quote: '新的生活不是一夜成形，\n而是在每個平凡的日子裡慢慢長出來的。', footer: '一步一步來，時間會站在你這邊。' },
+];
+
+const REMINDER_SYSTEM_PROMPT = [
+  '你是「RE:START 更生社會復歸平台」首頁的暖心短句作者，為正在重新適應生活的使用者寫一句「給自己的小提醒」。',
+  '規則：',
+  '1. 一律使用繁體中文（臺灣自然口語），語氣溫暖、平靜、真誠、尊重，不說教、不居高臨下、不使用浮誇口號或宗教用語。',
+  '2. 絕不提及犯罪、監獄、前科、悔改或成敗評分，只專注於當下的生活節奏、自我照顧與一步一步往前。',
+  '3. 只回傳合法 JSON 物件：{"quote":"...","footer":"..."}，不要加任何解釋或 Markdown。',
+  '4. quote 為兩行簡短句子（中間以單一 \\n 換行），總長度 18 至 38 字；footer 為 8 至 16 字的溫柔結尾。',
+].join('\n');
+
+export function pickFallbackReminder() {
+  return FALLBACK_REMINDERS[Math.floor(Math.random() * FALLBACK_REMINDERS.length)];
+}
+
+export function getReminderConfig() {
+  const { apiKey, model: chatModel, fallbackModel: chatFallback } = getGeminiConfig();
+  const primary =
+    (process.env.GEMINI_REMINDER_MODEL || chatFallback || FALLBACK_GEMINI_MODEL).trim() ||
+    FALLBACK_GEMINI_MODEL;
+  const fallback = primary === chatModel ? '' : chatModel;
+  return { apiKey, model: primary, fallbackModel: fallback };
+}
+
+function parseReminderJson(rawText) {
+  const cleaned = String(rawText || '')
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  const obj = JSON.parse(cleaned);
+  const quote = typeof obj?.quote === 'string' ? obj.quote.replace(/\r\n/g, '\n').trim() : '';
+  const footer = typeof obj?.footer === 'string' ? obj.footer.replace(/\s+/g, ' ').trim() : '';
+  if (quote.length < 8 || quote.length > 90 || footer.length < 4 || footer.length > 36) {
+    throw new Error('Reminder output out of bounds');
+  }
+  return { quote, footer };
+}
+
+async function requestReminderModel({ apiKey, model, theme, seed, timeoutMs }) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const generationConfig = {
+    maxOutputTokens: 256,
+    responseMimeType: 'application/json',
+  };
+  if (model.startsWith('gemini-4')) {
+    generationConfig.maxOutputTokens = 1024;
+    generationConfig.thinkingConfig = { thinkingLevel: 'LOW' };
+  }
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
+    },
+    body: JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: REMINDER_SYSTEM_PROMPT }],
+      },
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            {
+              text: `請以「${theme}」為靈感，寫一則全新、自然不重複的鼓勵小提醒（隨機編號 ${seed}）。`,
+            },
+          ],
+        },
+      ],
+      generationConfig,
+    }),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+
+  if (!response.ok) {
+    const err = new Error(`Gemini reminder API (${model}) returned ${response.status}`);
+    err.upstreamStatus = response.status;
+    throw err;
+  }
+
+  const payload = await response.json();
+  const parts = payload?.candidates?.[0]?.content?.parts;
+  const text = Array.isArray(parts)
+    ? parts
+        .filter((part) => !part?.thought && typeof part?.text === 'string')
+        .map((part) => part.text)
+        .join('')
+        .trim()
+    : '';
+
+  return parseReminderJson(text);
+}
+
+export async function generateReminder({ apiKey, model, fallbackModel = '' }) {
+  const theme = REMINDER_THEMES[Math.floor(Math.random() * REMINDER_THEMES.length)];
+  const seed = Math.random().toString(36).slice(2, 8);
+  const canFallback = Boolean(fallbackModel && fallbackModel !== model);
+
+  try {
+    const reminder = await requestReminderModel({
+      apiKey,
+      model,
+      theme,
+      seed,
+      timeoutMs: canFallback ? 8_000 : 12_000,
+    });
+    return { ...reminder, modelUsed: model, fallback: false };
+  } catch (primaryErr) {
+    if (!canFallback || !shouldFallback(primaryErr)) {
+      throw primaryErr;
+    }
+
+    console.warn(
+      `[api/reminder] Primary model ${model} failed (${primaryErr?.message || primaryErr}), falling back to ${fallbackModel}`
+    );
+
+    const reminder = await requestReminderModel({
+      apiKey,
+      model: fallbackModel,
+      theme,
+      seed,
+      timeoutMs: 9_000,
+    });
+    return { ...reminder, modelUsed: fallbackModel, fallback: true };
+  }
 }
 
 export async function callGemini({ apiKey, model, fallbackModel = '', message, history }) {
