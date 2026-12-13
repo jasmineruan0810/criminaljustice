@@ -1,4 +1,4 @@
-export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 const MAX_BODY_BYTES = 16384;
 const MAX_MESSAGE_LENGTH = 550;
@@ -174,7 +174,6 @@ export async function callGemini({ apiKey, model, message, history }) {
       },
       contents: buildGeminiContents(message, history),
       generationConfig: {
-        temperature: 0.4,
         maxOutputTokens: 1400,
       },
     }),
